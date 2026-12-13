@@ -1,0 +1,44 @@
+
+CXX = g++
+CXXFLAGS = -std=c++17 -Wall -Wextra -O2
+
+DYNAMIC_ITERATIVE = Knapsack/Dynamic/iterative.cpp
+DYNAMIC_RECURSIVE = Knapsack/Dynamic/recursive.cpp
+
+EXHAUSTIVE_ITERATIVE = Knapsack/Exhaustive/Iterative.cpp
+EXHAUSTIVE_RECURSIVE = Knapsack/Exhaustive/Recursive.cpp
+
+DYNAMIC_MAIN = Knapsack/Dynamic/main.cpp
+EXHAUSTIVE_MAIN = Knapsack/Exhaustive/main.cpp
+FRACTIONAL_MAIN = FractionalKnapsack/main.cpp
+KNAPSACK_MAIN = Knapsack/main.cpp
+
+BUILD_DIR = build
+
+DYNAMIC = dynamic_knapsack
+EXHAUSTIVE = exhaustive_knapsack
+FRACTIONAL = fractional_knapsack
+
+DYNAMIC_BUILD = $(BUILD_DIR)/$(DYNAMIC)
+EXHAUSTIVE_BUILD = $(BUILD_DIR)/$(EXHAUSTIVE)
+FRACTIONAL_BUILD = $(BUILD_DIR)/$(FRACTIONAL)
+
+.PHONY: all dynamic exhaustive knapsack fractional clean
+
+all: dynamic exhaustive knapsack fractional
+
+dynamic:
+	mkdir -p $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) $(DYNAMIC_MAIN) \
+	$(DYNAMIC_RECURSIVE) $(DYNAMIC_ITERATIVE) \
+	-o $(DYNAMIC_BUILD)
+
+exhaustive:
+	mkdir -p $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) $(EXHAUSTIVE_MAIN) \
+	$(EXHAUSTIVE_ITERATIVE) $(EXHAUSTIVE_RECURSIVE) \
+	-o $(EXHAUSTIVE_BUILD)
+
+clean:
+	rm -rf $(BUILD_DIR)
+
