@@ -13,6 +13,7 @@ struct KnapsackInstance {
     std::string id;
     std::string type;  
     double capacity;
+    int replicate;
 };
 
 struct KnapsackResult {

@@ -6,6 +6,8 @@
 
 class DatasetLoader{
     public:
-        std::vector<Item> loadItems(const std::string &fileName);
-        std::vector<KnapsackInstance> loadInstances(const std::string &fileName);
+        std::vector<Item> loadItems(int n, std::string instanceId);
+        std::vector<KnapsackInstance> loadInstances(const int n);
+    private:
+        static std::string buildPath(int n, const std::string& prefix);
 };

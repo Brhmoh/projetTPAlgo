@@ -1,12 +1,102 @@
 #include <iostream>
 #include "../include/DatasetLoader.hpp"
 #include <vector>
+#include <fstream>
+#include <iomanip>
+#include <sstream>
 #include "knpsack.hpp"
 
-std::vector<Item> DatasetLoader::loadItems(const std::string& fileName) {
+std::string DatasetLoader::buildPath(int n, const std::string& prefix) {
+    std::ostringstream path;
 
+    path << "knapsack_dataset_students/knapsack_n"
+         << std::setfill('0') << std::setw(4) << n
+         << "/" << prefix
+         << std::setfill('0') << std::setw(4) << n
+         << ".csv";
+
+    return path.str();
 }
 
-std::vector<KnapsackInstance> DatasetLoader::loadInstances(const std::string& fileName) {
-    
+std::vector<Item> DatasetLoader::loadItems(int n, std::string instanceId) {
+    std::string fullPath = buildPath(n, "items_n");
+
+    std::vector<Item> items;
+    std::ifstream file(fullPath);
+    std::string line;
+
+    std::getline(file, line);
+
+    while(std::getline(file, line) && n > 0) {
+        Item item;
+        std::stringstream ss(line);
+
+        std::string instance_id;
+        std::string item_index;
+        std::string weight;
+        std::string profit;
+
+        std::getline(ss, instance_id, ',');
+        std::getline(ss, item_index, ',');
+        std::getline(ss, weight, ',');
+        std::getline(ss, profit, ',');
+
+        if(instance_id == instanceId) {
+            int index = std::stoi(item_index);
+            int w = std::stoi(weight);
+            int p = std::stoi(profit);
+
+            item.id = index;
+            item.weight = w;
+            item.value = p;
+
+            items.push_back(item);
+            n--;
+        }
+    }
+    return items;
+}
+
+std::vector<KnapsackInstance> DatasetLoader::loadInstances(int n) {
+    std::string fullPath = buildPath(n, "instances_n");
+    std::vector<KnapsackInstance> instances;
+
+    std::ifstream file(fullPath);
+    std::string line;
+
+    std::getline(file, line);
+
+    while(std::getline(file, line)){
+        KnapsackInstance instance; 
+        std::vector<Item> items;
+
+        std::stringstream ss(line);
+
+        std::string id;
+        std::string type;
+        std::string numberItems;
+        std::string replicate;
+        std::string capacity;
+
+        std::getline(ss, id, ',');
+        std::getline(ss, type, ',');
+        std::getline(ss, numberItems, ',');
+        std::getline(ss, replicate, ',');
+        std::getline(ss, capacity, ',');
+
+       instance.id = id;
+       instance.replicate = std::stoi(replicate);
+       instance.capacity = std::stod(capacity);
+       instance.type = type;
+
+       int n = std::stoi(numberItems);
+       items = loadItems(n, id);
+       if(items.size() != n) {
+        throw std::runtime_error("array must have " + std::to_string(n) + " items");
+       }
+       
+       instance.items = items;
+
+    }
+    return instances;
 }
