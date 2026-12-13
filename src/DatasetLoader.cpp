@@ -42,11 +42,10 @@ std::vector<Item> DatasetLoader::loadItems(int n, std::string instanceId) {
         std::getline(ss, profit, ',');
 
         if(instance_id == instanceId) {
-            int index = std::stoi(item_index);
             int w = std::stoi(weight);
             int p = std::stoi(profit);
 
-            item.id = index;
+            item.id = item_index;
             item.weight = w;
             item.value = p;
 
@@ -96,7 +95,21 @@ std::vector<KnapsackInstance> DatasetLoader::loadInstances(int n) {
        }
        
        instance.items = items;
+       instances.push_back(instance);
 
     }
     return instances;
+}
+
+const std::vector<KnapsackInstance>& DatasetLoader::loadAllInstances() {
+    allInstances.clear();
+
+    for (const int itemCount : itemCounts) {
+        const std::vector<KnapsackInstance> instances = loadInstances(itemCount);
+        for (const KnapsackInstance& instance : instances) {
+            allInstances.push_back(instance);
+        }
+    }
+
+    return allInstances;
 }
