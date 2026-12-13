@@ -1,4 +1,3 @@
-
 CXX = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -O2
 
@@ -7,6 +6,10 @@ DYNAMIC_RECURSIVE = Knapsack/Dynamic/recursive.cpp
 
 EXHAUSTIVE_ITERATIVE = Knapsack/Exhaustive/Iterative.cpp
 EXHAUSTIVE_RECURSIVE = Knapsack/Exhaustive/Recursive.cpp
+
+FRACTIONAL_STRATEGY1 = FractionalKnapsack/Strategy1.cpp
+FRACTIONAL_STRATEGY2 = FractionalKnapsack/Strategy2.cpp
+FRACTIONAL_STRATEGY3 = FractionalKnapsack/Strategy3.cpp
 
 DYNAMIC_MAIN = Knapsack/Dynamic/main.cpp
 EXHAUSTIVE_MAIN = Knapsack/Exhaustive/main.cpp
@@ -38,6 +41,14 @@ exhaustive:
 	$(CXX) $(CXXFLAGS) $(EXHAUSTIVE_MAIN) \
 	$(EXHAUSTIVE_ITERATIVE) $(EXHAUSTIVE_RECURSIVE) \
 	-o $(EXHAUSTIVE_BUILD)
+
+fractional:
+	mkdir -p $(BUILD_DIR)
+	$(CXX) $(CXXFLAGS) $(FRACTIONAL_MAIN) \
+	$(FRACTIONAL_STRATEGY1) \
+	$(FRACTIONAL_STRATEGY2) \
+	$(FRACTIONAL_STRATEGY3) \
+	-o $(FRACTIONAL_BUILD)
 
 clean:
 	rm -rf $(BUILD_DIR)
