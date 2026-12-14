@@ -23,6 +23,13 @@ std::vector<Item> DatasetLoader::loadItems(int n, std::string instanceId) {
 
     std::vector<Item> items;
     std::ifstream file(fullPath);
+
+    if(!file.is_open()) {
+        std::ostringstream message;
+        message << "The file with path " << fullPath << " could not be opened.";
+        throw std::runtime_error(message.str());
+    }
+
     std::string line;
 
     std::getline(file, line);
@@ -61,6 +68,13 @@ std::vector<KnapsackInstance> DatasetLoader::loadInstances(int n) {
     std::vector<KnapsackInstance> instances;
 
     std::ifstream file(fullPath);
+
+    if(!file.is_open()) {
+        std::ostringstream message;
+        message << "The file with path " << fullPath << " could not be opened.";
+        throw std::runtime_error(message.str());
+    }
+
     std::string line;
 
     std::getline(file, line);
@@ -97,6 +111,9 @@ std::vector<KnapsackInstance> DatasetLoader::loadInstances(int n) {
        instance.items = items;
        instances.push_back(instance);
 
+    }
+    if(instances.size() <= 0) {
+        throw std::runtime_error("it didnt load any instance");
     }
     return instances;
 }
