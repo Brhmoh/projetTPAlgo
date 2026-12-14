@@ -1,5 +1,6 @@
 CXX = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -O2 -I. -Iinclude
+.DEFAULT_GOAL := help
 
 BUILD_DIR = build
 BENCHMARK_SOURCES = src/Benchmark.cpp src/DatasetLoader.cpp
@@ -13,7 +14,11 @@ ALGORITHM_BINS = \
 	$(BUILD_DIR)/Strategy2 \
 	$(BUILD_DIR)/Strategy3
 
-.PHONY: all dynamic exhaustive fractional iterative Recursive IterativeDFS RecursiveDFS Strategy1 Strategy2 Strategy3 clean
+.PHONY: help all dynamic exhaustive fractional iterative Recursive IterativeDFS RecursiveDFS Strategy1 Strategy2 Strategy3 clean
+
+help:
+	@echo "Run one algorithm benchmark with:"
+	@echo "  make iterative | Recursive | IterativeDFS | RecursiveDFS | Strategy1 | Strategy2 | Strategy3"
 
 all: $(ALGORITHM_BINS)
 
