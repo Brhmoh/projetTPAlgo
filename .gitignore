@@ -3,6 +3,10 @@ knapsack_dataset_students/
 result/data/Strategy3/items.csv
 result/data/Strategy2/items.csv
 result/data/Strategy2/items.csv
+result/data/RecursiveDFS/items.csv
+result/data/Recursive/items.csv
+result/data/IterativeDFS/items.csv
+result/data/iterative/items.csv
 
 #build
 build/
