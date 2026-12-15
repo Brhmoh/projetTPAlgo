@@ -9,7 +9,19 @@
 #include <iomanip>
 #include <sstream>
 #include <string>
-#include <filesystem>
+#ifdef _WIN32
+#include <direct.h>
+#else
+#include <sys/stat.h>
+#endif
+
+static void ensureDirectory(const std::string& path) {
+#ifdef _WIN32
+    _mkdir(path.c_str());
+#else
+    mkdir(path.c_str(), 0755);
+#endif
+}
 
 Benchmark::Benchmark(const std::function<KnapsackResult(KnapsackInstance)>& algorithm) 
     : algorithm(algorithm) 
@@ -23,7 +35,9 @@ Benchmark::Benchmark(const std::function<KnapsackResult(KnapsackInstance)>& algo
 
 void Benchmark::executeBenchmark(std::string algoName) {
     DatasetLoader loader;
-    std::filesystem::create_directories("result/data/" + algoName);
+    ensureDirectory("result");
+    ensureDirectory("result/data");
+    ensureDirectory("result/data/" + algoName);
     std::ostringstream itemsPath;
     itemsPath << "result/data/" << algoName << "/items.csv";
 
