@@ -104,7 +104,7 @@ std::vector<KnapsackInstance> DatasetLoader::loadInstances(int n) {
 
        int n = std::stoi(numberItems);
        items = loadItems(n, id);
-       if(items.size() != n) {
+       if(n < 0 || items.size() != static_cast<std::size_t>(n)) {
         throw std::runtime_error("array must have " + std::to_string(n) + " items");
        }
        
