@@ -10,3 +10,29 @@ result/data/iterative/items.csv
 
 #build
 build/
+
+# Compiled binaries and intermediate files
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dll
+*.dylib
+*.exe
+*.out
+*.pdb
+*.ilk
+*.pch
+*.gch
+*.idb
+*.ipch
+*.tlog/
+*.lastbuildstate
+
+# Visual Studio build and workspace files
+.vs/
+Debug/
+Release/
+x64/
+Win32/
